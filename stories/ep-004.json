@@ -1,0 +1,60 @@
+{
+ "title": "GTA 6 කොළඹ 😂 Mission 4: Zoom Meeting එක",
+ "thumb": "Zoom Meeting Mission",
+ "description": "සිරිපාලගේ හතරවෙනි mission එක. මේක fan parody කතාවක්. #gta6colombo #sinhala #funny #shorts #srilanka",
+ "lines": [
+  {
+   "text": "Office එක ඉස්සරහා three-wheel එක පෙරලිලා අපේ සිරිපාල හොඳටම අනාගෙන හිටියේ.",
+   "scene": "fail",
+   "stamp": "MISSION FAILED"
+  },
+  {
+   "text": "කොහොමද මෙහෙම වුණේ? මෙන්න අපේ කොළඹ game hero, සිරිපාල.",
+   "scene": "hero"
+  },
+  {
+   "text": "අලුත් mission එක තමයි boss ගේ urgent file එක නවය වෙද්දි office එකට ගෙනියන්න.",
+   "scene": "mission",
+   "card": "9:00 ට Urgent File එක"
+  },
+  {
+   "text": "සිරිපාල හීන දැක්කේ red sports car එකක් අරන් speed එකෙන් පියාඹන්න.",
+   "scene": "dream"
+  },
+  {
+   "text": "ඒත් ඇත්තටම ලැබුණේ තල්ලු නොකර start වෙන්නේ නැති පරණ three-wheel එකක්.",
+   "scene": "push"
+  },
+  {
+   "text": "බොරැල්ල හන්දියේදී පැය දෙකක දරුණු traffic jam එකකට සිරිපාල අහුවුණා.",
+   "scene": "traffic"
+  },
+  {
+   "text": "එතකොටම එකසිය තිස්අට bus එක nitro දාලා වගේ සද්දෙට ඉගිලිලා ගියා.",
+   "scene": "bus"
+  },
+  {
+   "text": "Traffic අස්සෙන් දාන්න ගිහින් police මාමාට අහුවුණා. Wanted star දෙකයි.",
+   "scene": "police",
+   "stars": 2
+  },
+  {
+   "text": "අම්මා call කරලා කිව්වා file එක මේසේ උඩ දාලා ගිහින් කියලා. Wanted star පහයි!",
+   "scene": "amma",
+   "stars": 5
+  },
+  {
+   "text": "දාඩිය පෙරාගෙන කොහොම හරි office එක ගාවට දුවද්දි security මාමා හිනාවුණා.",
+   "scene": "office"
+  },
+  {
+   "text": "Boss එලියට ඇවිත් බැන්නා, 'meeting එක zoom එකේ, තමුසේ මොකටද ආවේ?'",
+   "scene": "boss"
+  },
+  {
+   "text": "File එකත් නෑ meeting එකත් නෑ. සිරිපාල යාලුවා එක්ක කයියක් ගහලා shape වුණා.",
+   "scene": "talk",
+   "stamp": "MISSION PASSED"
+  }
+ ]
+}
