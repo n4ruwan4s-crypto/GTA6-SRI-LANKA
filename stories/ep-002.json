@@ -1,0 +1,56 @@
+{
+ "title": "GTA 6 කොළඹ 😂 Mission 2: Interview එක",
+ "thumb": "Interview Mission",
+ "description": "සිරිපාලගේ දෙවෙනි mission එක. කොළඹ interview එකකට යන හැටි. මේක fan parody කතාවක්. #gta6colombo #sinhala #funny #shorts #srilanka",
+ "lines": [
+  {
+   "text": "සිරිපාල office යන්න කලින්ම පාර මැද්දේ three-wheel එක පෙරළිලා mission failed වුණා.",
+   "scene": "fail",
+   "stamp": "MISSION FAILED"
+  },
+  {
+   "text": "හැබැයි උදේ සිරිපාල හිතුවේ එයා කොළඹ ඉන්න ලොකුම game player කියලා.",
+   "scene": "hero"
+  },
+  {
+   "text": "Mission එක තමයි උදේ අටයි තිහට interview එකට office එකට දුවන එක.",
+   "scene": "mission",
+   "card": "8:30 ට Interview එක"
+  },
+  {
+   "text": "සිරිපාල හීන දැක්කේ AC දාපු රතු sports car එකකින් full fit එකේ යන්න.",
+   "scene": "dream"
+  },
+  {
+   "text": "ඒත් අන්තිමට වුණේ තල්ලු කරලවත් start නොවෙන පරණ three-wheel එකක් තල්ලු කරන්න.",
+   "scene": "push"
+  },
+  {
+   "text": "බොරැල්ල traffic එක අස්සේ shortcut දාන්න හදලා තව හිරවුණා.",
+   "scene": "traffic"
+  },
+  {
+   "text": "එතකොටම එකසිය තිස්අට bus එක rocket එක වගේ හෝන් ගහගෙන overtake කළා.",
+   "scene": "bus"
+  },
+  {
+   "text": "කලබලේට signal නැතුව හරවලා police මාමගෙන් wanted stars දෙකක්ම වැටුණා.",
+   "scene": "police",
+   "stars": 2
+  },
+  {
+   "text": "පැය දෙකක් පරක්කු වෙලා, දාඩිය නාගෙන office එක ළඟට යද්දි,",
+   "scene": "office"
+  },
+  {
+   "text": "Security මාමා හිනාවෙලා කිව්වා, 'මල්ලි interview එක තිබ්බේ ලබන සතියේ!' කියලා.",
+   "scene": "closed",
+   "card": ""
+  },
+  {
+   "text": "පරක්කු වුණ එක වාසි වුණා. සිරිපාල gate එක ළඟ ඉදන් බත් කෑවා. Mission passed!",
+   "scene": "eat",
+   "stamp": "MISSION PASSED"
+  }
+ ]
+}
