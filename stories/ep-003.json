@@ -1,0 +1,61 @@
+{
+ "title": "GTA 6 කොළඹ 😂 Mission 3: පාර්සල් මාරුව",
+ "thumb": "Courier Mission",
+ "description": "සිරිපාලගේ තුන්වෙනි mission එක. මේක fan parody කතාවක්. #gta6colombo #sinhala #funny #shorts #srilanka",
+ "lines": [
+  {
+   "text": "පාර අයිනේ තිබුණු පාර්සල් එක උස්සලා සිරිපාල පොලිසියටම මාට්ටු වුණා.",
+   "scene": "fail",
+   "stamp": "MISSION FAILED"
+  },
+  {
+   "text": "දැන් අපි බලමු මේ පිස්සුව පටන් ගත්තේ කොහොමද කියලා.",
+   "scene": "hero"
+  },
+  {
+   "text": "යාලුවෙක් කිව්වා Town Hall එකට රහස් පාර්සල් එකක් ගෙනියන්න කියලා.",
+   "scene": "mission",
+   "card": "Town Hall එකට රහස් පාර්සල්"
+  },
+  {
+   "text": "සිරිපාල හිතුවේ ලෝකෙම දිනනවා කියලා.",
+   "scene": "dream"
+  },
+  {
+   "text": "අන්තිමට හම්බුණේ පාගලාම හති වැටුණු three-wheel එකක්.",
+   "scene": "push"
+  },
+  {
+   "text": "ටවුන් එකට යද්දී සුපිරි traffic එකකට සෙට් වුණා.",
+   "scene": "traffic"
+  },
+  {
+   "text": "ඒ අතරෙ 138 bus එකක් ඉස්සර කරලා ගියා මාර වේගෙන්.",
+   "scene": "bus"
+  },
+  {
+   "text": "අන්තිමට police මාමා වාහනේ නවත්තලා ඇහුවා ලියකියවිලි.",
+   "scene": "police",
+   "stars": 2
+  },
+  {
+   "text": "ගේට්ටුවෙන් එළියට බහින්න එපා කියලා අම්මා කෝල් කරලා බැන්නා.",
+   "scene": "amma",
+   "stars": 4
+  },
+  {
+   "text": "කොහොමහරි office එකට ගියාම security එකෙන් කිව්වා ඇතුළට යන්න බෑ කියලා.",
+   "scene": "office"
+  },
+  {
+   "text": "ලොක්කා එළියට ඇවිත් කිව්වා අද ලීව් දවසක් කියලා.",
+   "scene": "boss",
+   "card": "අද ලීව්"
+  },
+  {
+   "text": "Mission එක පැරදුණත්, අරන් ගිය පාර්සල් එක ඇතුළේ තිබුණේ බිස්කට් පැකට් එකක්. Mission passed!",
+   "scene": "eat",
+   "stamp": "MISSION PASSED"
+  }
+ ]
+}
