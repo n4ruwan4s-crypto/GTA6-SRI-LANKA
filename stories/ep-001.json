@@ -1,0 +1,19 @@
+{
+ "title": "GTA 6 කොළඹ 😂 Mission 1: බත් Packet එක",
+ "thumb": "බත් Packet Mission",
+ "description": "සිරිපාලගේ පළවෙනි mission එක. මේක fan parody කතාවක්. #gta6colombo #sinhala #funny #shorts #srilanka",
+ "lines": [
+  {"text":"GTA හය කොළඹට ආවා. ඒත් පළවෙනි mission එකම කෙළවුණා.","scene":"fail","stamp":"MISSION FAILED"},
+  {"text":"මේකයි වුණේ. අපේ වීරයා, සිරිපාල.","scene":"hero"},
+  {"text":"Mission එක ලේසියි. දොළහ වෙද්දි Fort එකට බත් packet එකක් ගෙනියන්න.","scene":"mission","card":"12:00 ට Fort එකට බත්"},
+  {"text":"සිරිපාල හිතුවේ supercar එකක් ලැබෙයි කියලා.","scene":"dream"},
+  {"text":"ලැබුණේ තල්ලු නොකර start නොවෙන three-wheel එකක්.","scene":"push"},
+  {"text":"බොරැල්ලෙන් traffic එකට අහුවුණාම එයා cheat code එකක් ගැහුවා.","scene":"traffic"},
+  {"text":"වැඩක් වුණේ නෑ. Cheat codes ඔක්කොම කලින්ම අරන් තිබුණේ එකසිය තිස්අට bus එක.","scene":"bus"},
+  {"text":"හන්දියේදී police මාමා නවත්තලා license එක ඇහුවා. Wanted star එකයි.","scene":"police","stars":1},
+  {"text":"License එක ගෙදර දාලා ඇවිත් කියලා අම්මා දැනගත්තා. Wanted star පහයි!","scene":"amma","stars":5},
+  {"text":"පැය තුනක් පරක්කු වෙලා, දාඩිය පෙරාගෙන office එකට ගියාම security මහත්තයා කිව්වා,","scene":"office"},
+  {"text":"මල්ලි... අද පෝය. Office වහලා.","scene":"closed","card":""},
+  {"text":"Mission failed. ඒත් බත් packet එක සිරිපාලම කෑවා. Mission passed!","scene":"eat","stamp":"MISSION PASSED"}
+ ]
+}
