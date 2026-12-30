@@ -1,0 +1,130 @@
+{
+ "title": "Galle Face සරුංගල් වලිය 🪁",
+ "thumb": "Galle Face සරුංගල්",
+ "description": "සිරිපාල සහ Tony ගේ Galle Face සරුංගල් සෙල්ලම විකාරයක් වෙයි, GTA 6 Colombo fan parody. #siripala #galleface #funny",
+ "outfit": "hawaiian",
+ "lines": [
+  {
+   "text": "ඔයාලා කවදාහරි Galle Face එකේ ලස්සන සරුංගල් යවන්න ගිහින් නූල පටලවාගෙන තියෙනවද?",
+   "place": "home",
+   "who": [
+    "siripala",
+    "kumari"
+   ],
+   "action": "talk",
+   "react": "smug",
+   "prop": "paper",
+   "stars": 0
+  },
+  {
+   "text": "සිරිපාලත් ගෙදර ඉඳන් ලොකු සරුංගලයක් අරගෙන Galle Face එක පැත්තට ඇවිදගෙන ආවා.",
+   "place": "galleface",
+   "who": [
+    "siripala"
+   ],
+   "action": "walk",
+   "react": "happy",
+   "prop": "paper",
+   "stars": 0
+  },
+  {
+   "text": "එතකොටම එතනට ආපු Tony සුදු suit එක දාලා සිරිපාලට ලොකු talk එකක් දුන්නා.",
+   "place": "galleface",
+   "who": [
+    "tony",
+    "siripala"
+   ],
+   "action": "pose",
+   "react": "smug",
+   "stars": 0
+  },
+  {
+   "text": "\"ඕවා මොන සරුංගල්ද සිරිපාල, මගේ අලුත් mega සරුංගලේ තමයි සුපිරි power එක!\"",
+   "place": "galleface",
+   "who": [
+    "tony",
+    "siripala"
+   ],
+   "action": "talk",
+   "react": "shock",
+   "stars": 0
+  },
+  {
+   "text": "Tony උඩඟු විදිහට හිනාවෙලා තමන්ගේ ලොකු සරුංගලේ අහසට යවලා dance කරන්න ගත්තා.",
+   "place": "galleface",
+   "who": [
+    "tony",
+    "siripala"
+   ],
+   "action": "dance",
+   "react": "laugh",
+   "stars": 0
+  },
+  {
+   "text": "ඒත් එකපාරටම තද මුහුදු හුළඟක් ඇවිත් සරුංගල් නූල Tony ගේ අතේ තදින් පැටලුණා.",
+   "place": "galleface",
+   "who": [
+    "tony",
+    "siripala"
+   ],
+   "action": "shock",
+   "react": "worried",
+   "stars": 0
+  },
+  {
+   "text": "සරුංගලේ control නැතුව Tony ව වේගයෙන් Galle Face පාර පැත්තට ඇදගෙන දිව්වා.",
+   "place": "street",
+   "who": [
+    "tony"
+   ],
+   "action": "run",
+   "react": "shock",
+   "stars": 0
+  },
+  {
+   "text": "පාර මැද හිටපු පොලිස් රාළහාමිගේ ඇඟ උඩට Tony සරුංගලෙත් එක්කම ගිහින් කඩාගෙන වැටුණා!",
+   "place": "street",
+   "who": [
+    "tony",
+    "police"
+   ],
+   "action": "shock",
+   "react": "angry",
+   "stars": 1
+  },
+  {
+   "text": "රාළහාමි හොඳටම angry වෙලා Tony ගේ ලස්සන සුදු suit එකෙන් තදින් අල්ලගත්තා.",
+   "place": "street",
+   "who": [
+    "police",
+    "tony"
+   ],
+   "action": "angry",
+   "react": "worried",
+   "stars": 1
+  },
+  {
+   "text": "ඒ අස්සේ අපේ සිරිපාල shape එකේ tea කඩේට ගිහින් උණු tea එකක් බිව්වා.",
+   "place": "kottu",
+   "who": [
+    "siripala"
+   ],
+   "action": "eat",
+   "react": "happy",
+   "prop": "tea",
+   "stars": 0
+  },
+  {
+   "text": "අනුන්ට show දාන්න ගිය Tony අන්තිමට police කුඩුවට යන තැනටම වැඩේ වරද්දගත්තා!",
+   "place": "street",
+   "who": [
+    "siripala",
+    "tony"
+   ],
+   "action": "point",
+   "react": "laugh",
+   "stars": 0
+  }
+ ],
+ "theme": "galle-face"
+}
