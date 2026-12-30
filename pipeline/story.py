@@ -5,7 +5,7 @@ from common import call
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = {'fail': 'hero shocked beside a tilted three-wheeler', 'hero': 'close-up of smug hero', 'mission': 'friend gives hero a mission', 'dream': 'hero dreams of a red sports car',
           'push': 'hero pushes the three-wheeler', 'traffic': 'stuck in Borella traffic', 'bus': 'a 138 bus rushes past', 'police': 'police officer stops hero', 'amma': "hero's mother scolds him at home",
-          'office': 'tired hero arrives at an office, security guard', 'closed': 'office gate is closed, guard explains', 'eat': 'hero happily eats a rice packet at the gate', 'talk': 'hero chats with a friend on the street', 'boss': 'office boss scolds hero'}
+          'office': 'tired hero arrives at an office, security guard', 'closed': 'office gate is closed, guard explains', 'eat': 'hero happily eats a rice packet at the gate', 'talk': 'hero chats with a friend on the street', 'boss': 'office boss scolds hero', 'victory': 'hero jumps and celebrates'}
 def check(s):
     assert isinstance(s.get('title'), str) and isinstance(s.get('thumb'), str) and isinstance(s.get('description'), str)
     assert 9 <= len(s['lines']) <= 13, 'need 9-13 lines'
@@ -18,6 +18,9 @@ def new_story(topic):
     old = [json.loads(p.read_text()) for p in sorted((ROOT / 'stories').glob('*.json'))]
     example = (ROOT / 'stories/ep-001.json').read_text()
     prompt = f"""Write a NEW funny short story in natural spoken Sinhala (casual, the way friends talk; common English words like mission, traffic stay in English letters) for a 9:16 video series "GTA 6 COLOMBO": a fan parody where Siripala plays life in Colombo like a video game.
+Siripala Perera: invented character, 45, full-time gamer. Bold, funny, sarcastic, loves chaos and fun missions, talks in friendly Sri Lankan slang, never takes the game seriously, acts like a don but has a heart of gold. Loves kottu and tea, plays at night.
+You may use at most one of his catchphrases: "සිරිපාල ආවම, game එක රත්!", "Chaos තමයි අපේ game!", "Mission එක දුන්නොත්, finish වෙනකම් විතරයි!"
+Optional top-level "outfit": "hawaiian" (usual), "white", "street" or "beach".
 Original characters only. No real people, no game characters, no politics, religion jokes, violence, alcohol or insults to any group.
 Shape: line 1 opens on the most surprising outcome, then rewind, escalate with one joke per line, end on a twist that flips the start. 9 to 13 lines, each under 100 characters, 110 to 140 words in total. Write numbers as Sinhala words in "text".
 Each line picks one scene from this list (the animation can ONLY show these, so the words must match the picture): {json.dumps(SCENES)}
