@@ -4,7 +4,7 @@
 import { ctx, clamp, lerp, seg, eob } from './lib.js';
 import { T, lineWords } from './timing.js';
 
-export const CAP = { y: 1340, size: 88, maxW: 960 };
+export const CAP = { y: 1480, size: 88, maxW: 960 };
 let caps = [];
 // Sinhala: up to two short words per caption
 function autoChunks(ws) {

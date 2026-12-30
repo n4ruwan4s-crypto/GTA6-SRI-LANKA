@@ -5,19 +5,21 @@ import { L, Le, T } from './core/timing.js';
 import { camera } from './core/engine.js';
 import * as WD from './core/world.js';
 import * as PR from './core/props.js';
-import { Toon, PROPS } from './core/toon.js';
+import { PROPS } from './core/toon.js';
+import { Person, OUTFITS } from './core/person.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const talk = (t) => 0.25 + 0.75 * Math.abs(Math.sin(t * 13));
 const blink = (t) => ((t % 3.3) < 0.12 ? 1 : 0);
+const person = (shirt, pants, o = {}) => ({ shirt, pants, hairCol: '#1B1210', ...o });
 const CAST = {
-  hero: { body: '#F2C230', hat: 'cap', hatCol: '#D8343F', hairCol: '#2A1E18', extra: ['glasses', 'mustache'] },
-  police: { body: '#C9B27A', hat: 'visor', hatCol: '#3A3A55', neck: 'tie', neckCol: '#2A2638', extra: ['mustache'] },
-  amma: { body: '#B94F8A', hat: 'bun', hatCol: '#3A2A22', pattern: 'apron', patCol: '#FFF4E0' },
-  security: { body: '#3E5FA8', hat: 'cap', hatCol: '#22304F', neck: 'tie', neckCol: '#E2B33C' },
-  friend: { body: '#4FB3A9', hat: 'beanie', hatCol: '#6C4AA0', pattern: 'stripes', patCol: '#FFF4E0' },
-  boss: { body: '#4A4560', neck: 'bowtie', neckCol: '#D8343F', hat: 'bun', hatCol: '#555055', extra: ['glasses'] },
+  police: person('#B89A5E', '#A8894E', { cap: '#3A3A55', mustache: true, tie: '#2A2638' }),
+  amma: person('#8E3F8A', '#6B2F68', { bun: true, saree: true, chain: true, hairCol: '#3A2A22' }),
+  security: person('#3E5FA8', '#22304F', { cap: '#22304F', tie: '#E2B33C' }),
+  friend: person('#3FA398', '#3E4A6B', {}),
+  boss: person('#4A4560', '#2A2638', { tie: '#D8343F', mustache: true, hairCol: '#D9D9E2' }),
 };
+const HERO = (outfit) => ({ ...(OUTFITS[outfit] || OUTFITS.hawaiian), curls: true, mustache: true, shades: true, chain: true, watch: true, hairCol: '#1B1210' });
 
 // ---------- props ----------
 const M = (c, o = {}) => WD.mat({ color: c, ...o });
@@ -40,9 +42,9 @@ function bus() {
   const s = WD.signBoard('138', { w: 1.3, h: 0.55, bg: '#111111', fg: '#FFD43B' }); s.position.set(0, 2.65, 3.14); g.add(s);
   return g;
 }
-function sportscar() {
+function sportscar(col = '#E0357A') {
   const g = new THREE.Group();
-  bx(g, 1.9, 0.45, 3.8, '#E21F2F', 0, 0.62, 0); bx(g, 1.5, 0.45, 1.5, '#8FD0EE', 0, 1.05, -0.4); bx(g, 1.8, 0.12, 0.5, '#A8101C', 0, 1.15, -1.85);
+  bx(g, 1.9, 0.45, 3.8, col, 0, 0.62, 0); bx(g, 1.5, 0.45, 1.5, '#8FD0EE', 0, 1.05, -0.4); bx(g, 1.8, 0.12, 0.5, '#A8101C', 0, 1.15, -1.85);
   [[-0.98, 1.25], [0.98, 1.25], [-0.98, -1.25], [0.98, -1.25]].forEach(([x, z]) => wheel(g, x, 0.42, z, 0.42));
   return g;
 }
@@ -59,7 +61,7 @@ export function buildShots(E) {
   };
   const populate = (w, names) => {
     w.cast = {}; w.people = [];
-    names.forEach((n) => { const p = new Toon({ ...CAST[n], extra: [...(CAST[n].extra || [])] }); w.scene.add(p.group); w.cast[n] = p; w.people.push(p); });
+    names.forEach((n) => { const p = new Person(n === 'hero' ? HERO(script.outfit) : CAST[n], { height: n === 'hero' ? 1.9 : 1.8 }); w.scene.add(p.group); w.cast[n] = p; w.people.push(p); });
   };
   const hideAll = (w) => w.people.forEach((p) => (p.group.visible = false));
   const put = (w, n, x, z, st, y = 0) => { const p = w.cast[n]; p.group.visible = true; p.at(x, y, z); p.set(st); };
@@ -67,7 +69,7 @@ export function buildShots(E) {
   // ---------- sets ----------
   const SHOPS = [['KOTTU HOTEL', '#C9603F', 'brick', '#D8343F'], ['BORELLA STORES', '#6FA3B8', 'wood', null], ['SALOON', '#E3C16F', 'wood', '#3C6FB6'], ['RICE & CURRY', '#7FA36A', 'brick', '#2E4E8A'],
     ['PHONE REPAIR', '#B98ACF', 'wood', '#2E4E3F'], ['BAKERY', '#E58A6A', 'wood', '#D8343F'], ['COMMUNICATION', '#5FA39A', 'wood', '#F2C230'], ['HARDWARE', '#B5553C', 'brick', null]];
-  const ST = WD.mainStreet(E, { shops: SHOPS, cars: false, people: false });
+  const ST = WD.mainStreet(E, { shops: SHOPS, cars: false, people: false, dusk: true });
   ST.sun.key.target.position.set(0, 0, -4); ST.sun.key.position.set(5, 13, 7);
   populate(ST, ['hero', 'police', 'friend']);
   const tuk = tuktuk(); ST.scene.add(tuk);
@@ -90,6 +92,20 @@ export function buildShots(E) {
   const DR = WD.meadow(E, { sunset: true, fenceOn: false }); populate(DR, ['hero']);
   const sc = sportscar(); DR.scene.add(sc);
 
+  // Colombo skyline: Lotus Tower, palms, and Siripala's pink car
+  const skyline = (w, x, z) => {
+    const tw = new THREE.Group(); part(tw, new THREE.CylinderGeometry(0.9, 2, 26, 12), '#E9E2F0', 0, 13, 0);
+    part(tw, new THREE.SphereGeometry(3.4, 16, 12), '#B24FA8', 0, 29, 0).scale.y = 1.15;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const p = part(tw, new THREE.ConeGeometry(1.1, 5, 8), '#7FBF7A', Math.cos(a) * 2.6, 27, Math.sin(a) * 2.6); p.rotation.set(Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45); }
+    part(tw, new THREE.CylinderGeometry(0.15, 0.3, 6, 8), '#F2C230', 0, 35, 0); tw.position.set(x, 0, z); w.scene.add(tw);
+  };
+  const palm = (w, x, z, s = 1) => { const g = new THREE.Group(); part(g, new THREE.CylinderGeometry(0.12, 0.22, 4.6, 8), '#7A5236', 0, 2.3, 0);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const l = part(g, new THREE.SphereGeometry(1, 8, 6), '#2F8F4E', Math.cos(a) * 0.85, 4.55, Math.sin(a) * 0.85); l.scale.set(1.15, 0.09, 0.28); l.rotation.set(0, -a, -0.35); }
+    g.position.set(x, 0, z); g.scale.setScalar(s); w.scene.add(g); };
+  skyline(ST, 3, -84); skyline(DR, -12, -55);
+  [-3.6, 3.6].forEach((x) => [-5, -14, -24].forEach((z) => palm(ST, x, z))); [[-5, -8], [5, -10], [7, -4]].forEach(([x, z]) => palm(DR, x, z, 1.2));
+  const ride = sportscar('#E0357A'); ST.scene.add(ride);
+
   // ---------- 2D overlays ----------
   const text = (s, x, y, size, col, maxW = 900) => {
     ctx.font = `900 ${size}px SI, Inter`; const k = Math.min(1, maxW / ctx.measureText(s).width); ctx.font = `900 ${size * k}px SI, Inter`;
@@ -106,13 +122,15 @@ export function buildShots(E) {
     ctx.fillStyle = 'rgba(255,253,244,0.93)'; ctx.strokeStyle = col; ctx.lineWidth = 16; ctx.beginPath(); ctx.roundRect(-440, -100, 880, 200, 24); ctx.fill(); ctx.stroke(); text(s, 0, 4, 96, col, 800); ctx.restore(); };
 
   // ---------- scenes: (lt, k, t, line) ----------
-  const street = (lt, k, t, o) => { hideAll(ST); tuk.visible = false; b138.visible = false; queue.forEach((q) => (q.visible = false)); };
+  const street = (lt, k, t, o) => { hideAll(ST); tuk.visible = false; b138.visible = false; ride.visible = false; queue.forEach((q) => (q.visible = false)); };
   const SCENES = {
     fail(lt, k, t) { street(); tuk.visible = true; tuk.position.set(1.3, 0, -3.5); tuk.rotation.set(0, -0.5, 0.12);
       put(ST, 'hero', -0.7, -1.5, { mood: 'shock', armL: [140, 30], armR: [140, 30], sweat: 1 });
       shoot(ST, V(-1, 3.4, 8), V(-0.5, 1.9, 4.4), V(0, 1.7, -2), k, 46); },
-    hero(lt, k, t) { street(); put(ST, 'hero', 0, -1, { mood: 'smug', armL: [40, -110], armR: [20, 10], blink: blink(t) });
-      shoot(ST, V(1.2, 1.5, 4), V(0.3, 1.7, 2.4), V(0, 1.45, -1), k, 40); },
+    hero(lt, k, t) { street(); ride.visible = true; ride.position.set(0.9, 0, -4.2); ride.rotation.y = Math.PI / 2 - 0.25; put(ST, 'hero', 0, -0.9, { mood: 'smug', lean: -8, armL: [75, 25], armR: [18, 6] });
+      shoot(ST, V(1.6, 1.3, 4.6), V(0.3, 1.6, 2.9), V(0, 1.35, -1), k, 42); },
+    victory(lt, k, t) { street(); put(ST, 'hero', 0, -1, { mood: 'laugh', armL: [145, 20], armR: [145, 20], legs: 'jump', phase: t * 7 });
+      shoot(ST, V(-1.2, 1.2, 5.4), V(0, 1.5, 3.8), V(0, 1.4, -1), k, 44); },
     mission(lt, k, t) { street(); put(ST, 'hero', -0.6, -1, { mood: 'proud', armR: [70, -100], holdR: PROPS.paper('MISSION'), v: 'm', look: [0.3, 0.3] });
       put(ST, 'friend', 1, -1.3, { mood: 'happy', talk: talk(t), armL: [80, -40] }); shoot(ST, V(0, 1.9, 6), V(0, 1.7, 4.8), V(0, 2.0, -1), k, 44); },
     dream(lt, k, t) { sc.position.set(0.6, 0, -3); sc.rotation.y = -0.6; put(DR, 'hero', -1.3, -1.2, { mood: 'happy', armL: [150, 10], armR: [150, 10], legs: 'jump', phase: t * 8 });
@@ -147,7 +165,7 @@ export function buildShots(E) {
     boss(lt, k, t) { hideAll(OFF); gate.visible = false; lunch.visible = false; put(OFF, 'boss', 0.8, -1.8, { mood: 'angry', talk: talk(t), armL: [100, -20] });
       put(OFF, 'hero', -0.9, -1.6, { mood: 'worried', sweat: 1 }); shoot(OFF, V(0, 1.9, 5.8), V(0.3, 1.7, 4), V(0, 1.6, -2), k, 44); },
   };
-  const SOUND = { fail: 'slam', hero: 'ding', mission: 'ding', dream: 'sparkle', push: 'chug', traffic: 'alarm', bus: 'zip', police: 'boing', amma: 'slam', office: 'plop', closed: 'thud', eat: 'sparkle', talk: 'pop', boss: 'boing' };
+  const SOUND = { fail: 'slam', hero: 'ding', mission: 'ding', dream: 'sparkle', push: 'chug', traffic: 'alarm', bus: 'zip', police: 'boing', amma: 'slam', office: 'plop', closed: 'thud', eat: 'sparkle', talk: 'pop', boss: 'boing', victory: 'sparkle' };
 
   script.lines.forEach((ln, i) => {
     const at = i === 0 ? 0 : L(i) - 0.06;
