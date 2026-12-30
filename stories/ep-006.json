@@ -1,0 +1,56 @@
+{
+ "outfit": "hawaiian",
+ "title": "GTA 6 කොළඹ 😂 Mission 001: රෑ Tea එක",
+ "thumb": "රෑ Tea Mission",
+ "description": "සිරිපාලගේ රෑ tea mission එක. මේක fan parody කතාවක්. #gta6colombo #sinhala #funny #shorts #srilanka",
+ "lines": [
+  {
+   "text": "GTA Colombo වල අලුත්ම mission එක පටන් ගන්න කලින්ම wheel එක පෙරළුණා!",
+   "scene": "fail",
+   "stamp": "MISSION FAILED"
+  },
+  {
+   "text": "ඔව්, Chaos තමයි අපේ game! සිරිපාල තමයි මේ වැඩේ ප්‍රධාන චරිතේ.",
+   "scene": "hero"
+  },
+  {
+   "text": "Mission එක: පාන්දර එක වෙන්න කලින් යාලුවට hot tea එකක් ගෙනියන්න.",
+   "scene": "mission",
+   "card": "01:00 ට Hot Tea එක"
+  },
+  {
+   "text": "සිරිපාල හිතුවේ රතු sports car එකකින් fly කරලා යන්න පුළුවන් කියලා.",
+   "scene": "dream"
+  },
+  {
+   "text": "ඒත් petrol නැති පරණ three-wheel එක තල්ලු කරන්නයි සිද්ධ වුණේ.",
+   "scene": "push"
+  },
+  {
+   "text": "රෑ මැදත් බොරැල්ල හන්දියේ සිරාවටම මාර traffic block එකක් සෙට් වුණා.",
+   "scene": "traffic"
+  },
+  {
+   "text": "එකසිය තිස්අට bus එක rocket එකක් වගේ සිරිපාලව පහුකරලා ඉගිළුණා.",
+   "scene": "bus"
+  },
+  {
+   "text": "Signal නැතුව turn කරපු නිසා police මාමාගෙන් wanted star එකක් වැටුණා.",
+   "scene": "police",
+   "stars": 1
+  },
+  {
+   "text": "පැය දෙකක් දඟලලා office එක ළඟ තේ කඩේට දිව්වේ හති දමාගෙන.",
+   "scene": "office"
+  },
+  {
+   "text": "Security මහත්තයා හිනාවෙලා කිව්වා, අද tea shop එක වහලා තියෙන්නේ කියලා.",
+   "scene": "closed"
+  },
+  {
+   "text": "යාලුවා mission cancel කරපු නිසා සිරිපාල happy එකේ උඩ පැනලා සැමරුවා!",
+   "scene": "victory",
+   "stamp": "MISSION PASSED"
+  }
+ ]
+}
