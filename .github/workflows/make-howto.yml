@@ -1,0 +1,41 @@
+name: Make app how-to video
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Live link of the app (goes in the description)"
+        default: ""
+      voice:
+        description: "Voice"
+        type: choice
+        options: [Puck, Achird, Fenrir, Kore]
+        default: Puck
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: n4ruwan4s-crypto/map, path: app }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-color-emoji
+      - run: pip install numpy playwright==1.56.0 && playwright install --with-deps chromium
+      - name: Sinhala voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+        run: python howto/voice.py
+      - name: Record the app screens
+        run: python howto/capture.py app/index.html
+      - name: Render
+        env:
+          LINK: ${{ inputs.link }}
+        run: python howto/render.py "$LINK"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "howto-${{ github.run_number }}" howto/out/how-to.mp4 howto/out/thumbnail.jpg --title "How-to video ${{ github.run_number }}" --notes-file howto/out/meta.md
