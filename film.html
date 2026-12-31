@@ -1,0 +1,86 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:SI;src:url(/video/fonts/sinhala.woff2)}@font-face{font-family:IN;font-weight:900;src:url(/video/fonts/Inter-Black.otf)}@font-face{font-family:IN;font-weight:800;src:url(/video/fonts/Inter-ExtraBold.otf)}
+</style><canvas id="cv" width="1080" height="1920"></canvas><script>
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=1080,H=1920,INK='#1b2230',SKIN='#F2A668',SHADE='#D9874A',HAIR='#1A1A20';
+let S,L,M,MOUTH,DUR,IMG={};
+const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>(u=clamp(u),u*u*(3-2*u));
+const load=(k,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;ok()};i.onerror=()=>no(Error(src));i.src=src});
+async function boot(script,lines,meta,mouth,dur){S=script;L=lines;M=meta;MOUTH=mouth;DUR=dur;
+ await document.fonts.load('900 60px SI','කොළඹ');await document.fonts.load('900 60px IN');await document.fonts.load('800 60px IN');
+ const names=[...new Set(S.flatMap(l=>l.shots||[]).filter(n=>n!=='play'))];
+ await Promise.all(names.map(n=>load(n,`/howto/out/screens/${n}.jpg`)));
+ for(let k=0;k<M.play.frames;k++)await load('p'+k,`/howto/out/screens/play${String(k).padStart(3,'0')}.jpg`)}
+function rr(x,y,w,h,r,fill,stroke,lw=6){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+function text(s,x,y,size,col,{font='SI, IN',max=980,out=0,w=900}={}){g.font=`${w} ${size}px ${font}`;const k=Math.min(1,max/g.measureText(s).width);g.font=`${w} ${size*k}px ${font}`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';if(out){g.strokeStyle='#0b0f18';g.lineWidth=out;g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y)}
+function wrap(s,size,font,max){g.font=`900 ${size}px ${font}`;const out=[''];for(const w of s.split(' ')){const t=(out.at(-1)+' '+w).trim();if(g.measureText(t).width>max&&out.at(-1))out.push(w);else out[out.length-1]=t}return out}
+/* Sinhala caption: the line in short chunks, timed by length */
+function balance(s,size,font,max){const n=wrap(s,size,font,max).length;while(max>300&&wrap(s,size,font,max-20).length===n)max-=20;return wrap(s,size,font,max)}
+function chunks(line,size){const r=balance(line,size,'SI, IN',940),o=[];for(let i=0;i<r.length;i+=2)o.push(r.slice(i,i+2));return o}
+function captions(i,t){const l=S[i],c=chunks(l.text,66),len=c.map(a=>a.join(' ').length),tot=len.reduce((a,b)=>a+b),u=clamp((t-L[i].start)/(L[i].end-L[i].start))*tot;let k=0,acc=len[0];while(u>acc&&k<c.length-1)acc+=len[++k];
+ c[k].forEach((r,j)=>text(r,W/2,1400+j*100-(c[k].length-1)*30,66,'#fff',{out:16}));
+ const en=wrap(l.en,34,'IN',920);en.forEach((r,j)=>text(r,W/2,1610+j*46,34,'#FFD76A',{font:'IN',out:8,w:800}))}
+/* ---------- the character, drawn in code ---------- */
+const P={idle:[[-135,-605],[-140,-450],[135,-605],[140,-450]],point:[[-220,-690],[-350,-745],[135,-605],[140,-450]],
+explain:[[-170,-595],[-260,-655],[150,-590],[75,-590]],both:[[-180,-610],[-275,-690],[180,-610],[275,-690]],
+thumbs:[[-135,-605],[-140,-450],[200,-630],[165,-765]],think:[[-95,-585],[85,-600],[135,-575],[40,-790]],
+shrug:[[-185,-625],[-255,-730],[185,-625],[255,-730]],wave:[[-135,-605],[-140,-450],[205,-735],[200,-900]]};
+function limb(pts,w,col){g.lineCap='round';g.lineJoin='round';const path=()=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()};g.strokeStyle=INK;g.lineWidth=w+8;path();g.strokeStyle=col;g.lineWidth=w;path()}
+function poly(pts,fill){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=INK;g.lineWidth=5;g.lineJoin='round';g.stroke()}
+function oval(x,y,a,b,fill,stroke=true,rot=0){g.beginPath();g.ellipse(x,y,a,b,rot,0,7);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=INK;g.lineWidth=5;g.stroke()}}
+function arm(sx,elbow,hand,watch,thumb){const s=[sx,-755],mid=[lerp(elbow[0],hand[0],.3),lerp(elbow[1],hand[1],.3)];
+ limb([elbow,hand],38,SKIN);limb([s,elbow,mid],56,'#fff');
+ if(watch){const a=[lerp(elbow[0],hand[0],.8),lerp(elbow[1],hand[1],.8)],b=[lerp(elbow[0],hand[0],.88),lerp(elbow[1],hand[1],.88)];g.lineCap='butt';g.strokeStyle='#23344c';g.lineWidth=46;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+ oval(hand[0],hand[1],27,30,SKIN);if(thumb)limb([[hand[0]-4,hand[1]-18],[hand[0]-6,hand[1]-64]],18,SKIN)}
+function head(face,mouth,t){const y=-895;
+ limb([[0,-835],[0,-790]],56,SHADE);
+ oval(-72,y+8,15,22,SKIN);oval(72,y+8,15,22,SKIN);
+ g.beginPath();g.moveTo(-70,y-30);g.bezierCurveTo(-78,y+50,-40,y+96,0,y+96);g.bezierCurveTo(40,y+96,78,y+50,70,y-30);g.bezierCurveTo(60,y-100,-60,y-100,-70,y-30);g.fillStyle=SKIN;g.fill();g.strokeStyle=INK;g.lineWidth=5;g.stroke();
+ g.beginPath();g.moveTo(-69,y+14);g.bezierCurveTo(-66,y+70,-34,y+97,0,y+97);g.bezierCurveTo(34,y+97,66,y+70,69,y+14);g.bezierCurveTo(56,y+58,40,y+78,0,y+78);g.bezierCurveTo(-40,y+78,-56,y+58,-69,y+14);g.fillStyle='#33261f';g.fill();
+ poly([[-74,y-6],[-80,y-62],[-52,y-106],[0,y-116],[52,y-112],[86,y-84],[74,y-60],[76,y-6],[64,y-48],[34,y-66],[-18,y-58],[-60,y-44]],HAIR);
+ const blink=(t%3.7)<.13,lift=face==='surprised'?-13:0,sad=face==='sad'?11:0;
+ for(const s of[-1,1]){limb([[s*14,y-27+lift-sad],[s*32,y-32+lift],[s*50,y-27+lift]],6,HAIR);
+  if(blink||face==='laugh'){g.strokeStyle=INK;g.lineWidth=6;g.beginPath();g.arc(s*31,y+1,13,Math.PI*1.15,Math.PI*1.85);g.stroke()}else{oval(s*31,y-4,14,face==='surprised'?14:10,'#fff');oval(s*31,y-4,7,8,'#3a2416',false);oval(s*31+3,y-7,2.5,2.5,'#fff',false)}}
+ g.strokeStyle=SHADE;g.lineWidth=6;g.beginPath();g.moveTo(3,y);g.quadraticCurveTo(14,y+30,-4,y+31);g.stroke();
+ limb([[-24,y+47],[0,y+43],[24,y+47]],5,'#3a2c25');oval(0,y+82,13,7,'#33261f',false);
+ const my=y+60;if(mouth>.08){const o=6+mouth*19;g.beginPath();g.moveTo(-25,my-3);g.quadraticCurveTo(0,my-9,25,my-3);g.quadraticCurveTo(0,my+o*1.7,-25,my-3);g.fillStyle='#5d1f22';g.fill();g.fillStyle='#fff';g.fillRect(-15,my-5,30,6)}
+ else{g.strokeStyle='#8a3b32';g.lineWidth=7;g.beginPath();const c=face==='sad'?-12:face==='neutral'?3:12;g.moveTo(-22,my+(c<0?6:0));g.quadraticCurveTo(0,my+c,22,my+(c<0?6:0));g.stroke()}}
+function person(x,foot,h,pose,face,mouth,t,walk){g.save();g.translate(x,foot);const k=h/1000;g.scale(k,k);
+ oval(0,6,170,26,'rgba(0,0,0,.18)',false);
+ const bob=walk?Math.abs(Math.sin(t*9))*14:Math.sin(t*2.2)*4;
+ for(const s of[-1,1]){const sw=walk?Math.sin(t*9)*s:0,up=Math.max(0,sw)*55,hip=[s*42,-480-bob],knee=[s*55+sw*22,-255-up*.5],foot=[s*66+sw*40,-42-up];
+  limb([hip,knee,foot],72,'#202027');g.beginPath();g.roundRect(foot[0]-44+s*14,foot[1]+2,92,42,[24,24,12,12]);g.fillStyle='#fff';g.fill();g.strokeStyle=INK;g.lineWidth=5;g.stroke()}
+ g.translate(0,-bob);
+ poly([[-112,-775],[-40,-810],[40,-810],[112,-775],[92,-640],[82,-490],[-82,-490],[-92,-640]],'#fff');
+ poly([[-84,-500],[84,-500],[86,-466],[-86,-466]],'#111116');rr(-20,-496,40,28,6,'#c9ced6',INK,4);
+ g.strokeStyle='#c3c9d3';g.lineWidth=4;g.beginPath();g.moveTo(0,-775);g.lineTo(0,-505);g.stroke();for(let i=0;i<5;i++)oval(10,-745+i*52,5,5,'#c3c9d3',false);
+ poly([[-42,-810],[0,-775],[-28,-748],[-66,-795]],'#fff');poly([[42,-810],[0,-775],[28,-748],[66,-795]],'#fff');
+ g.translate(0,Math.sin(t*2.2+1)*2);head(face,mouth,t);
+ arm(-102,pose[0],pose[1],false,false);arm(102,pose[2],pose[3],true,pose.thumb);
+ g.restore()}
+function poseAt(i,t){const a=P[i?S[i-1].pose:'idle'],b=P[S[i].pose],u=ease((t-L[i].start)/.35);const o=a.map((p,j)=>[lerp(p[0],b[j][0],u),lerp(p[1],b[j][1],u)]);
+ if(S[i].pose==='wave')o[3]=[o[3][0]+Math.sin(t*11)*35*u,o[3][1]];
+ if(S[i].pose!=='idle'&&S[i].pose!=='think')for(const j of[1,3])o[j]=[o[j][0]+Math.sin(t*3.1+j)*7,o[j][1]+Math.sin(t*4.3+j)*9];
+ o.thumb=S[i].pose==='thumbs';return o}
+/* ---------- scenes ---------- */
+function background(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#11445a');gr.addColorStop(1,'#081a26');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=3;for(let i=0;i<9;i++){g.beginPath();for(let x=0;x<=W;x+=30){const y=i*230+Math.sin(x/190+i+t*.25)*60;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ text('Made by Ru1',W/2,1770,34,'#9fc4d0',{font:'IN',w:800})}
+function brokenTimeline(t,i){const pts=[[150,330],[360,230],[560,360],[760,240],[930,330]];g.setLineDash([22,18]);g.lineWidth=10;g.strokeStyle=i<2?'#ff735c':'#5fe0a8';g.lineDashOffset=-t*40;g.beginPath();pts.forEach((p,j)=>{if(i<2&&j===3)g.moveTo(...p);else j?g.lineTo(...p):g.moveTo(...p)});g.stroke();g.setLineDash([]);
+ pts.forEach((p,j)=>{const y=p[1]+Math.sin(t*3+j)*7;oval(p[0],y,26,26,i<2?'#ff735c':'#5fe0a8');oval(p[0],y,9,9,'#fff',false)});
+ if(i<2)text(i?'?':'✕',660,300+Math.sin(t*5)*8,130,'#FFD76A',{font:'IN',out:14})}
+const PH={x:40,y:150,w:680,h:1060};
+function phone(i,t){const l=S[i],n=l.shots.length,u=clamp((t-L[i].start)/(L[i].end-L[i].start+.2)),k=Math.min(n-1,Math.floor(u*n)),name=l.shots[k];
+ rr(PH.x-16,PH.y-16,PH.w+32,PH.h+32,48,'#05080d','#3f6676');
+ g.save();g.beginPath();g.roundRect(PH.x,PH.y,PH.w,PH.h,34);g.clip();
+ if(name==='play'){const lu=clamp((u-k/n)*n),f=Math.min(M.play.frames-1,Math.floor(lu*M.play.frames));g.fillStyle='#0d222b';g.fillRect(PH.x,PH.y,PH.w,PH.h);const h=PH.h,w=h*9/16;g.drawImage(IMG['p'+f],PH.x+(PH.w-w)/2,PH.y,w,h)}
+ else{g.drawImage(IMG[name],PH.x,PH.y,PH.w,PH.h);const [rx,ry,rw,rh]=M[name].rect,x=PH.x+rx*PH.w,y=PH.y+ry*PH.h,w=rw*PH.w,h=Math.min(rh*PH.h,PH.y+PH.h-y-8),p=8+Math.sin(t*7)*4;
+  rr(x-p,y-p,w+2*p,h+2*p,16,null,'#ff4d2e',8);const tap=(u*n)%1;if(!name.startsWith('type')&&tap<.6){g.beginPath();g.arc(x+w/2,y+h/2,15+tap*80,0,7);g.strokeStyle=`rgba(255,77,46,${1-tap/.6})`;g.lineWidth=9;g.stroke()}}
+ g.restore()}
+function lineAt(t){let i=0;while(i<L.length-1&&t>=L[i+1].start-.12)i++;return i}
+function draw(t,thumb){const i=lineAt(t),l=S[i],mouth=MOUTH[Math.floor(t*30)]||0;background(t);
+ if(l.shots){const first=S.findIndex(x=>x.shots),into=ease((t-L[first].start)/1.1),x=lerp(560,895,into);phone(i,t);person(x,1225,lerp(900,770,into),poseAt(i,t),l.face,mouth,t,into>0&&into<1)}
+ else{const enter=ease(t/.9),end=l.scene==='end';if(!end)brokenTimeline(t,i);else{text('Try it!',W/2,240,150,'#FFD76A',{font:'IN',out:18});text('Link in description ↓',W/2,390,52,'#fff',{font:'IN',w:800})}
+  person(end?540:lerp(1250,540,enter),1300,end?850:880,poseAt(i,t),l.face,mouth,t,!end&&enter<1)}
+ if(thumb){text('Travel Timeline',W/2,1420,120,'#FFD76A',{font:'IN',out:22});text('video එකක් හදන්න',W/2,1570,90,'#fff',{out:20})}else captions(i,t);
+ return cv.toDataURL('image/jpeg',.9)}
+</script>

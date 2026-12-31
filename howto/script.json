@@ -1,0 +1,14 @@
+{"lines":[
+{"text":"map එකේ time-line off ද..?","say":"map එකේ time-line off ද?","en":"Is your map timeline off?","pose":"shrug","face":"surprised","scene":"hook"},
+{"text":"travel time-line එක හදාගන්න බැරි උනාද..?","say":"travel time-line එක හදාගන්න බැරි උනාද?","en":"Couldn't make your travel timeline?","pose":"think","face":"sad","scene":"hook"},
+{"text":"මෙන්න පොඩි solution එකක්.. මේක try කරලා බලන්න.","say":"මෙන්න පොඩි solution එකක්, මේක try කරලා බලන්න.","en":"Here's a little solution. Give it a try.","pose":"both","face":"smile","scene":"hook"},
+{"text":"මම රුවන්. මේ app එකෙන් ඔයා ගිය තැන් ලස්සන map video එකක් කරන්න පුළුවන්.","say":"මම රුවන්. මේ app එකෙන්, ඔයා ගිය තැන් ලස්සන map video එකක් කරන්න පුළුවන්.","en":"I'm Ruwan. This app turns your places into a map video.","pose":"wave","face":"smile","scene":"intro","shots":["top"]},
+{"text":"මුලින්ම තැනේ නම type කරලා, ලැයිස්තුවෙන් තෝරන්න.","en":"First, type a place and pick it from the list.","pose":"point","face":"smile","shots":["type1","type2","type3","hits","one"]},
+{"text":"ඒ විදිහට ඔයා ගිය අනිත් තැන් ටිකත් දාන්න.","en":"Add your other places the same way.","pose":"explain","face":"smile","shots":["two","three","four"]},
+{"text":"දිනය දාන්න. ගියේ car එකෙන්ද, train එකෙන්ද, plane එකෙන්ද කියලා තෝරන්න.","en":"Add the date, and choose car, train or plane.","pose":"point","face":"neutral","shots":["date","by"]},
+{"text":"පිළිවෙල වැරදිද? ඊතල වලින් උඩට පහළට මාරු කරන්න.","en":"Wrong order? Move places with the arrows.","pose":"think","face":"neutral","shots":["order1","order2"]},
+{"text":"ඊළඟට map style, video size, speed සහ music තෝරන්න.","en":"Next, pick the style, size, speed and music.","pose":"explain","face":"smile","shots":["look1","look2"]},
+{"text":"Preview එබුවම, video එක එන විදිහ කලින්ම බලන්න පුළුවන්.","en":"Tap Preview to see your video first.","pose":"point","face":"smile","shots":["preview","play"]},
+{"text":"හරිනම් Create video ඔබන්න. හැදෙනකන් tab එක වහන්න එපා. ඊට පස්සේ download කරගන්න.","en":"Tap Create video, keep the tab open, then download.","pose":"point","face":"neutral","shots":["create","download"]},
+{"text":"එච්චරයි! link එක description එකේ තියෙනවා. try කරලා බලන්න.","en":"That's it! The link is in the description.","pose":"thumbs","face":"laugh","scene":"end"}
+]}
