@@ -1,0 +1,144 @@
+{
+ "title": "VIP බොඩිගාඩ් සිරිපාල 🕶️",
+ "thumb": "බොඩිගාඩ් සිරිපාල",
+ "description": "සිරිපාලයි බින්දුයි Tony ගේ VIP පාර්සලේ රකින්න ගිහින් නාගන්න හැටි දැක්වෙන GTA Colombo fan parody වීඩියෝව. #siripala #gta6 #funny",
+ "outfit": "street",
+ "lines": [
+  {
+   "text": "ඔයාලත් කවදාහරි VIP bodyguard වැඩ බාරගෙන හොඳටම නන්නත්තාර වෙලා තියෙනවද?",
+   "place": "office",
+   "who": [
+    "siripala",
+    "tony",
+    "bindu"
+   ],
+   "action": "talk",
+   "react": "smug",
+   "stars": 0
+  },
+  {
+   "text": "Tony කිව්වා wedding එකට ගෙනියන මේ secret parcel එක පණ වගේ රකින්න කියලා.",
+   "place": "office",
+   "who": [
+    "tony",
+    "siripala",
+    "bindu"
+   ],
+   "action": "point",
+   "react": "neutral",
+   "prop": "parcel",
+   "stars": 0
+  },
+  {
+   "text": "සිරිපාලයි බින්දුයි කළු කණ්ණාඩි දාලා full security mode එකට ලෑස්ති වුණා!",
+   "place": "office",
+   "who": [
+    "siripala",
+    "bindu"
+   ],
+   "action": "pose",
+   "react": "smug",
+   "stars": 0
+  },
+  {
+   "text": "දෙන්නා parcel එකත් පපුවට තුරුළු කරගෙන street එක දිගේ sneak වෙවී ගියා.",
+   "place": "street",
+   "who": [
+    "bindu",
+    "siripala"
+   ],
+   "action": "sneak",
+   "react": "worried",
+   "prop": "parcel",
+   "stars": 0
+  },
+  {
+   "text": "පොඩි සද්දයක් ඇහුණත් ඇති, සිරිපාල parcel එක බේරගන්න ඇඟ උඩට පැන්නා!",
+   "place": "street",
+   "who": [
+    "siripala",
+    "bindu"
+   ],
+   "action": "run",
+   "react": "shock",
+   "prop": "parcel",
+   "stars": 0
+  },
+  {
+   "text": "කොහොමහරි අමාරුවෙන් wedding එක තියෙන තැනට parcel එක පරිස්සමෙන් අරන් ආවා.",
+   "place": "wedding",
+   "who": [
+    "siripala",
+    "tony",
+    "bindu"
+   ],
+   "action": "walk",
+   "react": "happy",
+   "prop": "parcel",
+   "stars": 0
+  },
+  {
+   "text": "Tony බොහොම ආඩම්බරෙන් parcel එක ඇරලා බලලා එකපාරටම shock වුණා!",
+   "place": "wedding",
+   "who": [
+    "tony",
+    "siripala",
+    "bindu"
+   ],
+   "action": "shock",
+   "react": "shock",
+   "prop": "parcel",
+   "stars": 0
+  },
+  {
+   "text": "යකෝ මේ මගේ පරණ සපත්තු දෙක, wedding gift එක office එකේ දාලා ඇවිත්!",
+   "place": "wedding",
+   "who": [
+    "tony",
+    "siripala",
+    "bindu"
+   ],
+   "action": "angry",
+   "react": "angry",
+   "stars": 0
+  },
+  {
+   "text": "බින්දු ඔළුව කසලා කිව්වා 'අයියෝ අපි පණ දීලා රැක්කේ මේ කුණු සපත්තුද' කියලා!",
+   "place": "wedding",
+   "who": [
+    "bindu",
+    "siripala"
+   ],
+   "action": "think",
+   "react": "worried",
+   "stars": 0
+  },
+  {
+   "text": "සිරිපාල Tony ගේ කරට අත දාලා ආදරෙන් කිව්වා 'මිත්‍රකම තමයි වටිනම gift එක' කියලා.",
+   "place": "wedding",
+   "who": [
+    "siripala",
+    "tony"
+   ],
+   "action": "talk",
+   "react": "happy",
+   "fx": "hearts",
+   "stars": 0
+  },
+  {
+   "text": "'හැබැයි VIP සපත්තු රැක්කත් අපේ bodyguard ගාස්තුව රුපියල් දාහක් ඕනේ!' සිරිපාල හිනාවුණා.",
+   "place": "wedding",
+   "who": [
+    "siripala",
+    "tony",
+    "bindu"
+   ],
+   "action": "celebrate",
+   "react": "laugh",
+   "prop": "money",
+   "card": "Mission Passed!",
+   "stars": 0
+  }
+ ],
+ "theme": "bodyguard"
+}
